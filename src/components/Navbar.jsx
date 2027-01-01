@@ -49,7 +49,7 @@ export default function Navbar() {
 
           <div>
             <h1 className="font-black text-slate-900 dark:text-white">
-              AI Career
+              Career
             </h1>
 
             <p className="text-xs text-slate-500">

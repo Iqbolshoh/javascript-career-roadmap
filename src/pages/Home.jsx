@@ -58,7 +58,7 @@ export default function Home() {
           <div className="text-center">
 
             <span className="rounded-full border border-cyan-500/30 bg-cyan-500/10 px-5 py-2 text-sm text-cyan-400">
-              🚀 AI Powered Learning Roadmaps
+              🚀 Structured Learning Roadmaps
             </span>
 
             <h1 className="mt-8 text-6xl font-black md:text-8xl">
@@ -185,10 +185,10 @@ export default function Home() {
           <div className="rounded-3xl border border-slate-800 bg-slate-900 p-8">
             <Brain className="text-cyan-400" size={40} />
             <h3 className="mt-4 text-2xl font-bold">
-              AI Recommendations
+              Career Guidance
             </h3>
             <p className="mt-3 text-slate-400">
-              Smart suggestions based on your career goals.
+              Pick a path that matches your career goals.
             </p>
           </div>
 
