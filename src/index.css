@@ -1,9 +1,12 @@
 @import "tailwindcss";
 
+/* Drive dark: utilities from the .dark class set by the theme button, not the OS setting. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 html {
   scroll-behavior: smooth;
 }
 
 body {
-  @apply bg-white text-slate-900 dark:bg-slate-950 dark:text-white;
+  @apply bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-white;
 }

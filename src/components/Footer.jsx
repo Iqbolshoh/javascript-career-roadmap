@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 export default function Footer() {
   const year = new Date().getFullYear();
 
@@ -27,10 +29,10 @@ export default function Footer() {
             </h3>
 
             <ul className="mt-4 space-y-2 text-sm">
-              <li className="cursor-pointer hover:text-cyan-400">Home</li>
-              <li className="cursor-pointer hover:text-cyan-400">Roadmap</li>
-              <li className="cursor-pointer hover:text-cyan-400">Profile</li>
-              <li className="cursor-pointer hover:text-cyan-400">Projects</li>
+              <li><Link to="/" className="hover:text-cyan-400">Home</Link></li>
+              <li><Link to="/roadmap" className="hover:text-cyan-400">Roadmap</Link></li>
+              <li><Link to="/profile" className="hover:text-cyan-400">Profile</Link></li>
+              <li><Link to="/roadmap#projects" className="hover:text-cyan-400">Projects</Link></li>
             </ul>
           </div>
 
@@ -43,7 +45,7 @@ export default function Footer() {
             <div className="mt-4 flex gap-4">
 
               {/* GitHub */}
-              <a href="#" className="hover:text-cyan-400">
+              <a href="https://github.com/iqbolshoh" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="hover:text-cyan-400">
                 <svg
                   width="24"
                   height="24"
@@ -55,7 +57,7 @@ export default function Footer() {
               </a>
 
               {/* LinkedIn */}
-              <a href="#" className="hover:text-cyan-400">
+              <a href="https://linkedin.com/in/iqbolshoh" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="hover:text-cyan-400">
                 <svg
                   width="24"
                   height="24"
@@ -67,7 +69,7 @@ export default function Footer() {
               </a>
 
               {/* Mail */}
-              <a href="#" className="hover:text-cyan-400">
+              <a href="mailto:iilhomjonov777@gmail.com" aria-label="Email" className="hover:text-cyan-400">
                 <svg
                   width="24"
                   height="24"
@@ -80,9 +82,12 @@ export default function Footer() {
 
             </div>
 
-            <p className="mt-4 text-sm text-slate-400">
-              developer@example.com
-            </p>
+            <a
+              href="mailto:iilhomjonov777@gmail.com"
+              className="mt-4 inline-block text-sm text-slate-400 hover:text-cyan-400"
+            >
+              iilhomjonov777@gmail.com
+            </a>
           </div>
 
         </div>
