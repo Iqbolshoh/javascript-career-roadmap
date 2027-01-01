@@ -2,16 +2,14 @@ import {
   Trophy,
   Target,
   Flame,
-  Calendar,
   CheckCircle2,
-  User,
 } from "lucide-react";
 
 export default function Profile() {
   const stats = [
     { label: "Level", value: 3, icon: <Trophy /> },
     { label: "XP", value: "680 XP", icon: <Flame /> },
-    { label: "Completed Skills", value: 24, icon: <CheckCircle2 /> },
+    { label: "Completed Skills", value: "15/22", icon: <CheckCircle2 /> },
     { label: "Weekly Goals", value: "4/7", icon: <Target /> },
   ];
 
@@ -30,18 +28,18 @@ export default function Profile() {
   ];
 
   return (
-    <div className="min-h-screen bg-slate-950 text-white">
+    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white">
 
       {/* HEADER */}
 
-      <section className="border-b border-slate-800">
+      <section className="border-b border-slate-200 dark:border-slate-800">
         <div className="mx-auto max-w-7xl px-6 py-16">
 
           <div className="flex flex-col items-center gap-6 md:flex-row">
 
             {/* AVATAR */}
 
-            <div className="flex h-24 w-24 items-center justify-center rounded-full bg-gradient-to-r from-cyan-500 to-green-500 text-3xl font-bold">
+            <div className="flex h-24 w-24 items-center justify-center rounded-full bg-gradient-to-r from-cyan-500 to-green-500 text-3xl font-bold text-white">
               A
             </div>
 
@@ -50,7 +48,7 @@ export default function Profile() {
                 AI Developer
               </h1>
 
-              <p className="text-slate-400">
+              <p className="text-slate-600 dark:text-slate-400">
                 Frontend Developer Roadmap Progress Dashboard
               </p>
             </div>
@@ -69,9 +67,9 @@ export default function Profile() {
           {stats.map((item) => (
             <div
               key={item.label}
-              className="rounded-3xl border border-slate-800 bg-slate-900 p-6"
+              className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6"
             >
-              <div className="text-cyan-400">
+              <div className="text-cyan-600 dark:text-cyan-400">
                 {item.icon}
               </div>
 
@@ -79,7 +77,7 @@ export default function Profile() {
                 {item.value}
               </h2>
 
-              <p className="text-slate-400">
+              <p className="text-slate-600 dark:text-slate-400">
                 {item.label}
               </p>
             </div>
@@ -93,17 +91,17 @@ export default function Profile() {
 
       <section className="mx-auto max-w-7xl px-6 py-10">
 
-        <div className="rounded-3xl border border-slate-800 bg-slate-900 p-8">
+        <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-8">
 
           <h2 className="mb-4 text-2xl font-bold">
             Overall Progress
           </h2>
 
-          <div className="h-4 w-full rounded-full bg-slate-800">
+          <div className="h-4 w-full rounded-full bg-slate-200 dark:bg-slate-800">
             <div className="h-4 w-[68%] rounded-full bg-gradient-to-r from-cyan-500 to-green-500"></div>
           </div>
 
-          <p className="mt-3 text-slate-400">
+          <p className="mt-3 text-slate-600 dark:text-slate-400">
             You are 68% ready to become a Frontend Developer
           </p>
 
@@ -124,9 +122,9 @@ export default function Profile() {
           {achievements.map((a) => (
             <div
               key={a}
-              className="rounded-2xl border border-slate-800 bg-slate-900 p-4 text-center"
+              className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 text-center"
             >
-              <Trophy className="mx-auto text-yellow-400" />
+              <Trophy className="mx-auto text-yellow-600 dark:text-yellow-400" />
               <p className="mt-2">{a}</p>
             </div>
           ))}
@@ -148,9 +146,9 @@ export default function Profile() {
           {activity.map((item, i) => (
             <div
               key={i}
-              className="flex items-center gap-3 rounded-2xl border border-slate-800 bg-slate-900 p-4"
+              className="flex items-center gap-3 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4"
             >
-              <CheckCircle2 className="text-green-400" />
+              <CheckCircle2 className="text-green-600 dark:text-green-400" />
               <p>{item}</p>
             </div>
           ))}

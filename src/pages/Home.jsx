@@ -17,6 +17,7 @@ export default function Home() {
       title: "Frontend Developer",
       icon: <Code2 size={32} />,
       color: "from-cyan-500 to-blue-500",
+      path: "/roadmap",
     },
     {
       title: "Backend Developer",
@@ -46,7 +47,7 @@ export default function Home() {
   ];
 
   return (
-    <div className="bg-slate-950 text-white">
+    <div className="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white">
 
       {/* HERO */}
       <section className="relative overflow-hidden">
@@ -57,7 +58,7 @@ export default function Home() {
 
           <div className="text-center">
 
-            <span className="rounded-full border border-cyan-500/30 bg-cyan-500/10 px-5 py-2 text-sm text-cyan-400">
+            <span className="rounded-full border border-cyan-500/30 bg-cyan-500/10 px-5 py-2 text-sm text-cyan-600 dark:text-cyan-400">
               🚀 Structured Learning Roadmaps
             </span>
 
@@ -68,7 +69,7 @@ export default function Home() {
               </span>
             </h1>
 
-            <p className="mx-auto mt-8 max-w-3xl text-lg text-slate-400">
+            <p className="mx-auto mt-8 max-w-3xl text-lg text-slate-600 dark:text-slate-400">
               Discover personalized roadmaps, track progress,
               unlock achievements and become job-ready faster.
             </p>
@@ -84,7 +85,7 @@ export default function Home() {
 
               <Link
                 to="/profile"
-                className="rounded-xl border border-slate-700 px-8 py-4 font-semibold hover:bg-slate-900"
+                className="rounded-xl border border-slate-300 dark:border-slate-700 px-8 py-4 font-semibold hover:bg-slate-100 dark:hover:bg-slate-900"
               >
                 View Profile
               </Link>
@@ -101,24 +102,24 @@ export default function Home() {
 
         <div className="grid gap-6 md:grid-cols-4">
 
-          <div className="rounded-3xl border border-slate-800 bg-slate-900 p-8">
-            <h2 className="text-4xl font-bold text-cyan-400">50+</h2>
-            <p className="mt-2 text-slate-400">Skills Covered</p>
+          <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-8">
+            <h2 className="text-4xl font-bold text-cyan-600 dark:text-cyan-400">50+</h2>
+            <p className="mt-2 text-slate-600 dark:text-slate-400">Skills Covered</p>
           </div>
 
-          <div className="rounded-3xl border border-slate-800 bg-slate-900 p-8">
-            <h2 className="text-4xl font-bold text-green-400">6</h2>
-            <p className="mt-2 text-slate-400">Career Paths</p>
+          <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-8">
+            <h2 className="text-4xl font-bold text-green-600 dark:text-green-400">6</h2>
+            <p className="mt-2 text-slate-600 dark:text-slate-400">Career Paths</p>
           </div>
 
-          <div className="rounded-3xl border border-slate-800 bg-slate-900 p-8">
-            <h2 className="text-4xl font-bold text-purple-400">20+</h2>
-            <p className="mt-2 text-slate-400">Projects</p>
+          <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-8">
+            <h2 className="text-4xl font-bold text-purple-600 dark:text-purple-400">20+</h2>
+            <p className="mt-2 text-slate-600 dark:text-slate-400">Projects</p>
           </div>
 
-          <div className="rounded-3xl border border-slate-800 bg-slate-900 p-8">
-            <h2 className="text-4xl font-bold text-orange-400">100%</h2>
-            <p className="mt-2 text-slate-400">Free Learning</p>
+          <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-8">
+            <h2 className="text-4xl font-bold text-orange-600 dark:text-orange-400">100%</h2>
+            <p className="mt-2 text-slate-600 dark:text-slate-400">Free Learning</p>
           </div>
 
         </div>
@@ -134,7 +135,7 @@ export default function Home() {
             Choose Your Career Path
           </h2>
 
-          <p className="mt-4 text-slate-400">
+          <p className="mt-4 text-slate-600 dark:text-slate-400">
             Select your dream profession and follow the roadmap.
           </p>
 
@@ -145,10 +146,10 @@ export default function Home() {
           {careers.map((career) => (
             <div
               key={career.title}
-              className="group rounded-3xl border border-slate-800 bg-slate-900 p-8 transition-all duration-300 hover:-translate-y-2 hover:border-cyan-500"
+              className="group rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-8 transition-all duration-300 hover:-translate-y-2 hover:border-cyan-500"
             >
               <div
-                className={`inline-flex rounded-2xl bg-gradient-to-r ${career.color} p-4`}
+                className={`inline-flex rounded-2xl bg-gradient-to-r ${career.color} p-4 text-white`}
               >
                 {career.icon}
               </div>
@@ -157,13 +158,24 @@ export default function Home() {
                 {career.title}
               </h3>
 
-              <p className="mt-4 text-slate-400">
-                Complete roadmap, projects and career guidance.
+              <p className="mt-4 text-slate-600 dark:text-slate-400">
+                {career.path
+                  ? "Complete roadmap, projects and career guidance."
+                  : "A step-by-step roadmap for this path is on the way."}
               </p>
 
-              <button className="mt-6 flex items-center gap-2 text-cyan-400">
-                Explore <ArrowRight size={18} />
-              </button>
+              {career.path ? (
+                <Link
+                  to={career.path}
+                  className="mt-6 inline-flex items-center gap-2 text-cyan-600 dark:text-cyan-400"
+                >
+                  Explore <ArrowRight size={18} />
+                </Link>
+              ) : (
+                <span className="mt-6 inline-flex rounded-full border border-slate-300 px-3 py-1 text-sm text-slate-500 dark:border-slate-700 dark:text-slate-400">
+                  Roadmap coming soon
+                </span>
+              )}
             </div>
           ))}
 
@@ -182,32 +194,32 @@ export default function Home() {
 
         <div className="mt-16 grid gap-6 md:grid-cols-3">
 
-          <div className="rounded-3xl border border-slate-800 bg-slate-900 p-8">
-            <Brain className="text-cyan-400" size={40} />
+          <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-8">
+            <Brain className="text-cyan-600 dark:text-cyan-400" size={40} />
             <h3 className="mt-4 text-2xl font-bold">
               Career Guidance
             </h3>
-            <p className="mt-3 text-slate-400">
+            <p className="mt-3 text-slate-600 dark:text-slate-400">
               Pick a path that matches your career goals.
             </p>
           </div>
 
-          <div className="rounded-3xl border border-slate-800 bg-slate-900 p-8">
-            <Target className="text-green-400" size={40} />
+          <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-8">
+            <Target className="text-green-600 dark:text-green-400" size={40} />
             <h3 className="mt-4 text-2xl font-bold">
               Structured Roadmaps
             </h3>
-            <p className="mt-3 text-slate-400">
+            <p className="mt-3 text-slate-600 dark:text-slate-400">
               Learn in the correct order without confusion.
             </p>
           </div>
 
-          <div className="rounded-3xl border border-slate-800 bg-slate-900 p-8">
-            <Trophy className="text-yellow-400" size={40} />
+          <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-8">
+            <Trophy className="text-yellow-600 dark:text-yellow-400" size={40} />
             <h3 className="mt-4 text-2xl font-bold">
               Achievement System
             </h3>
-            <p className="mt-3 text-slate-400">
+            <p className="mt-3 text-slate-600 dark:text-slate-400">
               Unlock milestones as you learn and improve.
             </p>
           </div>
@@ -225,7 +237,7 @@ export default function Home() {
             Start Your Journey Today
           </h2>
 
-          <p className="mx-auto mt-5 max-w-2xl text-slate-400">
+          <p className="mx-auto mt-5 max-w-2xl text-slate-600 dark:text-slate-400">
             Join thousands of learners building their future careers.
           </p>
 

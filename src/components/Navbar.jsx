@@ -42,6 +42,7 @@ export default function Navbar() {
         <NavLink
           to="/"
           className="flex items-center gap-2"
+          onClick={() => setIsOpen(false)}
         >
           <div className="rounded-xl bg-gradient-to-r from-cyan-500 to-green-500 p-2 text-white">
             <Sparkles size={18} />
@@ -92,7 +93,10 @@ export default function Navbar() {
           {/* THEME BUTTON */}
 
           <button
+            type="button"
             onClick={() => setDarkMode(!darkMode)}
+            aria-label={darkMode ? "Switch to light theme" : "Switch to dark theme"}
+            title={darkMode ? "Switch to light theme" : "Switch to dark theme"}
             className="rounded-xl border border-slate-300 p-2 transition hover:scale-105 dark:border-slate-700"
           >
             {darkMode ? (
@@ -120,7 +124,10 @@ export default function Navbar() {
           {/* MOBILE MENU */}
 
           <button
+            type="button"
             className="md:hidden"
+            aria-label={isOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isOpen}
             onClick={() =>
               setIsOpen(!isOpen)
             }
@@ -176,6 +183,9 @@ export default function Navbar() {
             <NavLink
               to="/roadmap"
               className="mt-2 rounded-xl bg-cyan-500 px-4 py-3 text-center font-semibold text-white"
+              onClick={() =>
+                setIsOpen(false)
+              }
             >
               Start Learning
             </NavLink>

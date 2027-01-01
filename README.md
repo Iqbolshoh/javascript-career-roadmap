@@ -30,7 +30,8 @@ A dark, modern **career learning roadmap dashboard** built with **React, Vite an
 - 👤 **Profile page** — level, XP, completed skills, weekly goals, an overall progress bar, achievements and recent activity
 - 🏆 **Achievements** — badge cards on the roadmap and profile pages
 - 🧭 **Multi-page navigation** with React Router and an active-link highlight
-- 🌗 **Theme button** in the navbar, the choice is remembered in `localStorage`
+- 🌗 **Dark and light themes** — the navbar button switches the whole site, the choice is remembered in `localStorage` (dark by default)
+- 🧱 **404 page** for unknown addresses, and every page opens at the top
 - 📱 **Responsive layout** with a collapsible mobile menu
 - 🎨 **Lucide icons** and Tailwind CSS v4 utility styling
 
@@ -44,6 +45,14 @@ A dark, modern **career learning roadmap dashboard** built with **React, Vite an
 |---|---|
 | ![Profile page](screenshots/profile-desktop.webp) | ![Home page bottom](screenshots/home-desktop-bottom.webp) |
 
+| ☀️ Home (light theme) | ☀️ Profile (light theme) |
+|---|---|
+| ![Home page in the light theme](screenshots/home-light-desktop.webp) | ![Profile page in the light theme](screenshots/profile-light-desktop.webp) |
+
+| 🧱 404 page | ☀️ Home on mobile (light) |
+|---|---|
+| ![404 page](screenshots/not-found-desktop.webp) | ![Home on mobile in the light theme](screenshots/home-light-mobile.webp) |
+
 | 📱 Home | 📱 Roadmap | 📱 Profile | 📱 Menu |
 |---|---|---|---|
 | ![Home on mobile](screenshots/home-mobile.webp) | ![Roadmap on mobile](screenshots/roadmap-mobile.webp) | ![Profile on mobile](screenshots/profile-mobile.webp) | ![Mobile menu](screenshots/menu-mobile.webp) |
@@ -53,7 +62,7 @@ A dark, modern **career learning roadmap dashboard** built with **React, Vite an
 1. 🏠 Open the **Home** page and look through the career paths.
 2. 🗺 Press **Explore Roadmaps** or **Start Learning** to open the Frontend roadmap and its five levels.
 3. 👤 Open **Profile** to see the sample learner's level, XP, progress and achievements.
-4. 🌗 Use the sun/moon button in the navbar to switch the theme.
+4. 🌗 Use the sun/moon button in the navbar to switch between the dark and light themes.
 
 ## 🚀 Getting Started
 
@@ -88,15 +97,16 @@ react-career-roadmap/
 ├── screenshots/            # README images
 └── src/
     ├── main.jsx            # React entry
-    ├── App.jsx             # router: /, /roadmap, /profile
-    ├── index.css           # Tailwind import + base styles
+    ├── App.jsx             # router: /, /roadmap, /profile, 404 + scroll reset
+    ├── index.css           # Tailwind import, class-based dark variant, base styles
     ├── components/
     │   ├── Navbar.jsx      # links, theme button, mobile menu
     │   └── Footer.jsx
     └── pages/
         ├── Home.jsx
         ├── Roadmap.jsx
-        └── Profile.jsx
+        ├── Profile.jsx
+        └── NotFound.jsx
 ```
 
 ## 🛠 Tech Stack

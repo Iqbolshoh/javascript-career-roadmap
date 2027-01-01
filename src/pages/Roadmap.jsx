@@ -77,15 +77,22 @@ export default function Roadmap() {
     "Career Roadmap",
   ];
 
+  const totalSkills = roadmap.reduce(
+    (count, level) => count + level.skills.length,
+    0
+  );
+
+  const achievements = ["HTML Master", "CSS Expert", "JavaScript Warrior"];
+
   return (
-    <div className="min-h-screen bg-slate-950 text-white">
+    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-white">
 
       {/* HEADER */}
 
-      <section className="border-b border-slate-800">
+      <section className="border-b border-slate-200 dark:border-slate-800">
         <div className="mx-auto max-w-7xl px-6 py-16">
 
-          <span className="rounded-full bg-cyan-500/10 px-4 py-2 text-cyan-400">
+          <span className="rounded-full bg-cyan-500/10 px-4 py-2 text-cyan-600 dark:text-cyan-400">
             Frontend Developer Path
           </span>
 
@@ -93,7 +100,7 @@ export default function Roadmap() {
             Frontend Roadmap
           </h1>
 
-          <p className="mt-4 max-w-2xl text-slate-400">
+          <p className="mt-4 max-w-2xl text-slate-600 dark:text-slate-400">
             Follow a structured learning path from beginner
             to professional frontend developer.
           </p>
@@ -107,42 +114,42 @@ export default function Roadmap() {
 
         <div className="grid gap-6 md:grid-cols-4">
 
-          <div className="rounded-3xl border border-slate-800 bg-slate-900 p-6">
-            <Target className="text-cyan-400" />
+          <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6">
+            <Target className="text-cyan-600 dark:text-cyan-400" />
             <h2 className="mt-3 text-3xl font-bold">
               68%
             </h2>
-            <p className="text-slate-400">
+            <p className="text-slate-600 dark:text-slate-400">
               Progress
             </p>
           </div>
 
-          <div className="rounded-3xl border border-slate-800 bg-slate-900 p-6">
-            <BookOpen className="text-green-400" />
+          <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6">
+            <BookOpen className="text-green-600 dark:text-green-400" />
             <h2 className="mt-3 text-3xl font-bold">
-              24
+              {totalSkills}
             </h2>
-            <p className="text-slate-400">
+            <p className="text-slate-600 dark:text-slate-400">
               Skills
             </p>
           </div>
 
-          <div className="rounded-3xl border border-slate-800 bg-slate-900 p-6">
-            <Code2 className="text-purple-400" />
+          <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6">
+            <Code2 className="text-purple-600 dark:text-purple-400" />
             <h2 className="mt-3 text-3xl font-bold">
-              12
+              {projects.length}
             </h2>
-            <p className="text-slate-400">
+            <p className="text-slate-600 dark:text-slate-400">
               Projects
             </p>
           </div>
 
-          <div className="rounded-3xl border border-slate-800 bg-slate-900 p-6">
-            <Trophy className="text-yellow-400" />
+          <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6">
+            <Trophy className="text-yellow-600 dark:text-yellow-400" />
             <h2 className="mt-3 text-3xl font-bold">
-              5
+              {achievements.length}
             </h2>
-            <p className="text-slate-400">
+            <p className="text-slate-600 dark:text-slate-400">
               Achievements
             </p>
           </div>
@@ -164,13 +171,13 @@ export default function Roadmap() {
           {roadmap.map((item) => (
             <div
               key={item.level}
-              className="rounded-3xl border border-slate-800 bg-slate-900 p-8"
+              className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-8"
             >
 
               <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
 
                 <div>
-                  <span className="text-cyan-400">
+                  <span className="text-cyan-600 dark:text-cyan-400">
                     {item.level}
                   </span>
 
@@ -179,7 +186,7 @@ export default function Roadmap() {
                   </h3>
                 </div>
 
-                <div className="rounded-xl bg-cyan-500/10 px-4 py-2 text-cyan-400">
+                <div className="rounded-xl bg-cyan-500/10 px-4 py-2 text-cyan-600 dark:text-cyan-400">
                   {item.progress}
                 </div>
 
@@ -190,7 +197,7 @@ export default function Roadmap() {
                 {item.skills.map((skill) => (
                   <div
                     key={skill}
-                    className="rounded-xl border border-slate-700 px-4 py-2"
+                    className="rounded-xl border border-slate-300 dark:border-slate-700 px-4 py-2"
                   >
                     {skill}
                   </div>
@@ -207,7 +214,7 @@ export default function Roadmap() {
 
       {/* PROJECTS */}
 
-      <section className="mx-auto max-w-7xl px-6 py-10">
+      <section id="projects" className="mx-auto max-w-7xl scroll-mt-20 px-6 py-10">
 
         <h2 className="mb-8 text-4xl font-bold">
           Recommended Projects
@@ -218,15 +225,15 @@ export default function Roadmap() {
           {projects.map((project) => (
             <div
               key={project}
-              className="rounded-3xl border border-slate-800 bg-slate-900 p-6 transition hover:border-cyan-500"
+              className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 transition hover:border-cyan-500"
             >
-              <Rocket className="text-cyan-400" />
+              <Rocket className="text-cyan-600 dark:text-cyan-400" />
 
               <h3 className="mt-4 text-xl font-bold">
                 {project}
               </h3>
 
-              <p className="mt-2 text-slate-400">
+              <p className="mt-2 text-slate-600 dark:text-slate-400">
                 Practice your skills by building this project.
               </p>
             </div>
@@ -247,21 +254,21 @@ export default function Roadmap() {
         <div className="grid gap-6 md:grid-cols-3">
 
           <div className="rounded-3xl border border-yellow-500/20 bg-yellow-500/10 p-6">
-            <CheckCircle2 className="text-yellow-400" />
+            <CheckCircle2 className="text-yellow-600 dark:text-yellow-400" />
             <h3 className="mt-4 text-xl font-bold">
               HTML Master
             </h3>
           </div>
 
           <div className="rounded-3xl border border-green-500/20 bg-green-500/10 p-6">
-            <CheckCircle2 className="text-green-400" />
+            <CheckCircle2 className="text-green-600 dark:text-green-400" />
             <h3 className="mt-4 text-xl font-bold">
               CSS Expert
             </h3>
           </div>
 
           <div className="rounded-3xl border border-cyan-500/20 bg-cyan-500/10 p-6">
-            <CheckCircle2 className="text-cyan-400" />
+            <CheckCircle2 className="text-cyan-600 dark:text-cyan-400" />
             <h3 className="mt-4 text-xl font-bold">
               JavaScript Warrior
             </h3>
