@@ -74,7 +74,7 @@ src/
 
 ### 1. Clone repository
 ```bash
-git clone https://github.com/Iqbolshoh/javascript-career-roadmap.git
+git clone https://github.com/Iqbolshoh/react-career-roadmap.git
 ```
 ## 🎨 UI Concept
 
