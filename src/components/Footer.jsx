@@ -11,7 +11,7 @@ export default function Footer() {
           {/* ABOUT */}
           <div>
             <h2 className="text-xl font-bold text-white">
-              AI Career Roadmap
+              Career Roadmap
             </h2>
 
             <p className="mt-4 text-sm text-slate-400">
@@ -89,7 +89,7 @@ export default function Footer() {
 
         {/* BOTTOM */}
         <div className="mt-10 border-t border-slate-800 pt-6 text-center text-sm text-slate-500">
-          © {year} AI Career Roadmap. All rights reserved.
+          © {year} Career Roadmap. All rights reserved.
         </div>
 
       </div>

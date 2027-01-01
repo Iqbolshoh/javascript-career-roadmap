@@ -74,7 +74,7 @@ export default function Roadmap() {
     "Weather Dashboard",
     "E-Commerce UI",
     "Admin Dashboard",
-    "AI Career Roadmap",
+    "Career Roadmap",
   ];
 
   return (
